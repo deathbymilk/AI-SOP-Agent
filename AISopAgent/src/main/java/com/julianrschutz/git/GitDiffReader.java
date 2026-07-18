@@ -33,7 +33,7 @@ public class GitDiffReader {
             loadLatestDiff(repository);
 
         } catch (Exception e) {
-            System.out.println("Error fetching repo");
+            e.printStackTrace();
         }
     }
 
@@ -49,7 +49,7 @@ public class GitDiffReader {
             RevCommit headCommit = revWalk.parseCommit(headId);
 
             if (headCommit.getParentCount() == 0) {
-                return; // Initial commit
+                return;
             }
 
             RevCommit previousCommit = revWalk.parseCommit(headCommit.getParent(0));
